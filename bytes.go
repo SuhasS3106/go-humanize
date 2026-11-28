@@ -123,6 +123,20 @@ func Bytes(s uint64) string {
 	return humanateBytes(s, 1000, 2, sizes)
 }
 
+// BytesPerSecond produces a human-readable SI transfer rate.
+//
+// BytesPerSecond(1500000) -> 1.5 MB/s
+func BytesPerSecond(b uint64) string {
+	return Bytes(b) + "/s"
+}
+
+// IBytesPerSecond produces a human-readable IEC transfer rate.
+//
+// IBytesPerSecond(1024) -> 1.0 KiB/s
+func IBytesPerSecond(b uint64) string {
+	return IBytes(b) + "/s"
+}
+
 // BytesN produces a human-readable representation of an SI size.
 // n specifies the total number of digits to output, including the decimal part.
 // If n is less than or equal to the number of digits in the integer part, the decimal part will be omitted.

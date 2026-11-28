@@ -107,6 +107,27 @@ func TestParseBytesExactIntegers(t *testing.T) {
 	}
 }
 
+func TestBytesPerSecond(t *testing.T) {
+	tests := []struct {
+		in      uint64
+		si, iec string
+	}{
+		{0, "0 B/s", "0 B/s"},
+		{999, "999 B/s", "999 B/s"},
+		{1000, "1.0 kB/s", "1000 B/s"},
+		{1500000, "1.5 MB/s", "1.4 MiB/s"},
+		{1 << 20, "1.0 MB/s", "1.0 MiB/s"},
+	}
+	for _, tt := range tests {
+		if got := BytesPerSecond(tt.in); got != tt.si {
+			t.Errorf("BytesPerSecond(%d) = %q, want %q", tt.in, got, tt.si)
+		}
+		if got := IBytesPerSecond(tt.in); got != tt.iec {
+			t.Errorf("IBytesPerSecond(%d) = %q, want %q", tt.in, got, tt.iec)
+		}
+	}
+}
+
 func TestBytes(t *testing.T) {
 	testList{
 		{"bytes(0)", Bytes(0), "0 B"},
