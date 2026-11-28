@@ -26,3 +26,26 @@ func TestOrdinals(t *testing.T) {
 		{"213", Ordinal(213), "213th"},
 	}.validate(t)
 }
+
+func TestOrdinalWord(t *testing.T) {
+	tests := []struct {
+		n    int
+		want string
+	}{
+		{1, "first"},
+		{2, "second"},
+		{3, "third"},
+		{11, "eleventh"},
+		{12, "twelfth"},
+		{13, "thirteenth"},
+		{20, "twentieth"},
+		{21, "21st"},
+		{0, "0th"},
+		{-3, Ordinal(-3)},
+	}
+	for _, tt := range tests {
+		if got := OrdinalWord(tt.n); got != tt.want {
+			t.Errorf("OrdinalWord(%d) = %q, want %q", tt.n, got, tt.want)
+		}
+	}
+}
