@@ -6,18 +6,24 @@ import "strconv"
 //
 // Ordinal(3) -> 3rd
 func Ordinal(x int) string {
+	// Use the magnitude as unsigned so negatives share the positive rules and
+	// math.MinInt doesn't overflow when negated.
+	u := uint64(x)
+	if x < 0 {
+		u = -u
+	}
 	suffix := "th"
-	switch x % 10 {
+	switch u % 10 {
 	case 1:
-		if x%100 != 11 {
+		if u%100 != 11 {
 			suffix = "st"
 		}
 	case 2:
-		if x%100 != 12 {
+		if u%100 != 12 {
 			suffix = "nd"
 		}
 	case 3:
-		if x%100 != 13 {
+		if u%100 != 13 {
 			suffix = "rd"
 		}
 	}

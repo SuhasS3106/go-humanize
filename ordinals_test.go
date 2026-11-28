@@ -1,8 +1,26 @@
 package humanize
 
 import (
+	"math"
+	"strconv"
 	"testing"
 )
+
+func TestOrdinalsNegative(t *testing.T) {
+	testList{
+		{"-1", Ordinal(-1), "-1st"},
+		{"-2", Ordinal(-2), "-2nd"},
+		{"-3", Ordinal(-3), "-3rd"},
+		{"-4", Ordinal(-4), "-4th"},
+		{"-11", Ordinal(-11), "-11th"},
+		{"-12", Ordinal(-12), "-12th"},
+		{"-13", Ordinal(-13), "-13th"},
+		{"-21", Ordinal(-21), "-21st"},
+		{"-101", Ordinal(-101), "-101st"},
+		{"-111", Ordinal(-111), "-111th"},
+		{"MinInt", Ordinal(math.MinInt), strconv.Itoa(math.MinInt) + "th"},
+	}.validate(t)
+}
 
 func TestOrdinals(t *testing.T) {
 	testList{
